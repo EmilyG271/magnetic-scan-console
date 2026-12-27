@@ -26,7 +26,7 @@ class ZXTests(unittest.TestCase):
             printer=MovingPrinter();engine=ContinuousEngine(printer,Sensor(),cfg,tmp,{'continuous_fast_axis':'Z'})
             self.assertEqual(engine.run(points),'complete')
             self.assertEqual(printer.moves,[(50,0,20),(50,0,22),(52,0,22),(52,0,20)])
-            meta=json.loads((engine.session_path/'session.json').read_text())
+            meta=json.loads((engine.session_path/'session.json').read_text(encoding='utf-8'))
             self.assertEqual(meta['continuous_fast_axis'],'Z');self.assertEqual(meta['completed_rows'],2)
     def test_no_x_profile_on_z_rows(self):
         cfg=ScanConfig(plane='XZ',a_start=50,a_end=52,a_step=2,b_start=20,b_end=22,b_step=2,fixed=0)
