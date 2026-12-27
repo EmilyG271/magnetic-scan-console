@@ -1,0 +1,35 @@
+name: Windows tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install locked dependencies
+        run: |
+          python -m pip install -r requirements-lock.txt
+          python -m pip check
+      - name: Build the x86 bridge
+        shell: powershell
+        run: .\build-bridge.ps1
+      - name: Run tests without hardware
+        run: |
+          python -m unittest discover -s magnetic_console/tests -p 'test_*.py' -q
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python magnetic_console/tests/smoke_gui.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python magnetic_console/tests/smoke_live.py

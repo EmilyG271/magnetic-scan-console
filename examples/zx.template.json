@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-16T14:25:24.620833+08:00",
+  "status": "template",
+  "continuous_motion": true,
+  "expected_center_logical_mm": null,
+  "expected_start_logical_mm": null,
+  "operator_confirmed_physical_center": false,
+  "center_definition": "User selected current position as scan center; not a measured coil center",
+  "restore_local_reference_at_confirmed_center": false,
+  "region_confirmed_by_user": false,
+  "current_regime": "not_reconfirmed_for_this_run",
+  "current_multiplier": null,
+  "probe_gap_mm": null,
+  "scan": {
+    "x_offsets_mm": [
+      -30,
+      30
+    ],
+    "z_offsets_mm": [
+      -15,
+      15
+    ],
+    "step_mm": 2,
+    "continuous_fast_axis": "Z",
+    "feed_mm_min": 60,
+    "samples_per_point": 1,
+    "interval_ms": 50,
+    "settle_ms": 0
+  },
+  "max_duration_s": 1800,
+  "no_homing": true,
+  "no_coordinate_reset": true,
+  "raw_voltage_unit": "V",
+  "description": "Z-fast continuous serpentine, X advances 2 mm between lines. User confirms requested upper extent clear.",
+  "planned_rows": 31,
+  "reference_grid_points": 496,
+  "center_is_coil_center": false
+}

@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-16T15:13:32.053769+08:00",
+  "status": "template",
+  "continuous_motion": true,
+  "expected_center_logical_mm": null,
+  "expected_start_logical_mm": null,
+  "operator_confirmed_physical_center": false,
+  "center_is_coil_center": false,
+  "center_definition": "User selected current scan center after horizontally reorienting specimen; not measured coil center",
+  "restore_local_reference_at_confirmed_center": false,
+  "region_confirmed_by_user": false,
+  "current_regime": "not_reconfirmed_for_this_run",
+  "current_multiplier": null,
+  "probe_gap_mm": null,
+  "specimen": {
+    "orientation": "horizontally_reoriented_by_operator",
+    "defects": "two_symmetric_scars_operator_report"
+  },
+  "scan": {
+    "x_offsets_mm": [
+      -40,
+      40
+    ],
+    "z_offsets_mm": [
+      -20,
+      20
+    ],
+    "step_mm": 2,
+    "continuous_fast_axis": "X",
+    "feed_mm_min": 120,
+    "samples_per_point": 1,
+    "interval_ms": 50,
+    "settle_ms": 0
+  },
+  "z_speed_profile": {
+    "center_z_mm": null,
+    "slow_half_width_mm": 10,
+    "slow_feed_mm_min": 60
+  },
+  "max_duration_s": 1800,
+  "no_homing": true,
+  "no_coordinate_reset": true,
+  "raw_voltage_unit": "V",
+  "planned_rows": 21,
+  "reference_grid_points": 861,
+  "description": "X serpentine; Z steps 2mm. abs(Z-center)<=10mm:60mm/min; other scan rows:120mm/min; reposition:60mm/min. Speed values chosen by software operator, not calibration results."
+}
